@@ -155,6 +155,7 @@ Odd Max Quad - see Odd Max Values
 Offset Digits
 Openfaced Sandwich Sums - see Sandwich Sums
 Order Sum Cages
+Outcast
 Outside Clues
 Outside Diagonal Clues
 Palindrome Lines
@@ -1826,6 +1827,10 @@ setOrderSumCages(list,slow,repeat,readAsNumber): a set of cages with indetermina
   repeat: Optional, default is False. If False, digits may not repeat in cages. If True, digits may repeat.
   readAsNumber: Optional, default is False. If False, value of cage is the sum of digits in the cage. If True, value of cage is determined as if reading the cage as a base-10 number with place values, e.g. a cage with 2,8 would be "bigger" than a cage with 2,5. Note that order of the cage specification matters in this case.
   
+Outcast
+-------
+setOutcast(): for a grid with more candidate digits than cells per row/column/region, declares that some subset of those digits is used once per row/column/region, and the "outcasts" are not used at all
+
 Outside Clues
 -------------
 setOutside(row,col,rc,valueList): provides a set of values on a row or column that must appear in that row/column in the first box (region for irregular sudoku) appearing next to the clue; also option for using a fixed number of cells...see setOutsideLength

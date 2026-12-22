@@ -1,3 +1,7 @@
+12/22/2026
+	Added support for Outcast rules (solver must find which of a larger set of digits are used) (h/t Allegem)
+	
+
 8/7/2026
 	Fixed bug in conditionalCountCross which cropped up in later versions of ORTools.
 

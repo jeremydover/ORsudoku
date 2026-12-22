@@ -715,3 +715,14 @@ def setOrthogonalCondition(self,select1,select2,value):
 			
 def setTopHeavy(self):
 	self.setTopDownCondition([['ParityAfter']],[('Decrease','after')],1)
+
+def setOutcast(self):
+	self._initializeDigitTracking()
+	for row in range(self.boardWidth):
+		for col in range(self.boardWidth):
+			self._initializeDigitTrackingCell(row,col)
+	
+	for i in range(len(self.digitList)):
+		numDigits = self.model.NewIntVar(0,self.boardWidth,'numDigits{:d}'.format(i))
+		self.model.Add(numDigits == sum(self.cellDigitInts[row][col][i] for row in range(self.boardWidth) for col in range(self.boardWidth)))
+		self.model.AddModuloEquality(0,numDigits,self.boardWidth)
