@@ -929,7 +929,7 @@ def _setConditionalSegment(self,countSum,inlist,value,selectInitiator=None,selec
 	self.allVars.append(initiatorDigit)
 	for i in range(len(L)):
 		self.model.Add(initiatorDigit == self.cellValues[L[i][0]][L[i][1]]).OnlyEnforceIf(initiatorCells[i])
-	if value == 'self':
+	if type(value) == 'str' and value == 'self':
 		value = initiatorDigit
 	
 	if includeSelf:
