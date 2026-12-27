@@ -21,6 +21,7 @@ Block Cages
 Broken Thermos - see Thermometers
 Broken X-Sums - see X-Sum
 Bust
+Cage Kropkis (see Kropki Pairs)
 Capsules
 Cell Index Lines
 Cell Transform Sudoku
@@ -1528,6 +1529,13 @@ setKropkiRatio(value)
 The values can be reset to their defaults by calling them with no argument. All dots added subsequently to these calls will use the new values, without changing constraints already entered. HOWEVER, if a negative constraint is applied, it will ALWAYS use the final set value of these two variables to apply the negative constraint against.
 
 setGammaEpsilon(): implement Gamma Epsilon rules, equivalent to setKropkiDifference(5) & setKropkiRatio(3)
+
+setCageKropkiWhite(cage1,cage2,repeating=False): the two cage sums differ by 1 by default.
+setCageKropkiBlack(cage1,cage2,repeating=False): one cage sum is twice the other by default.
+  cage1, cage2: lists of cell specifications, in either order.
+  repeating (optional): digits must be distinct within each cage unless repeating=True.
+  These dots use the current setKropkiDifference and setKropkiRatio settings and do not mark individual cell edges.
+  Example: setCageKropkiBlack([11,12],[13,23,24]) allows the first cage to sum to 3 and the second to 6.
 
 Remote Kropki Arrows are similar to dots, but an arrow in a cell points to the cell indexed by the digit in the arrow cell with which it shares a Kropki relationship. The following methods are supported, all analogous to their standard Kropki counterparts:
 setRemoteKropkiWhite(cellDir)

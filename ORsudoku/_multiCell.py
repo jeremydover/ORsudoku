@@ -174,6 +174,20 @@ def setKropkiRatio(self,ratio=2):
 	self._initializeKropkiBlack()
 	self.kropkiRatio = ratio
 	
+def _kropkiCageSum(self,cage,repeating):
+	values = [self.cellValues[row][col] for row,col in self._procCellList(cage)]
+	if not repeating:
+		self.model.AddAllDifferent(values)
+	return sum(values)
+
+def setCageKropkiWhite(self,cage1,cage2,repeating=False):
+	self._initializeKropkiWhite()
+	self._modelKropkiWhiteRelationship(self._kropkiCageSum(cage1,repeating),self._kropkiCageSum(cage2,repeating))
+
+def setCageKropkiBlack(self,cage1,cage2,repeating=False):
+	self._initializeKropkiBlack()
+	self._modelKropkiBlackRelationship(self._kropkiCageSum(cage1,repeating),self._kropkiCageSum(cage2,repeating))
+
 def setGammaEpsilon(self):
 	self.setKropkiDifference(5)
 	self.setKropkiRatio(3)
