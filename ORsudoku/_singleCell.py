@@ -246,6 +246,26 @@ def setCupid(self,row1,col1,row2,col2):
 		self.model.Add(self.cellValues[cells[i][0]][cells[i][1]] != self.cellValues[row][col]).OnlyEnforceIf(vars[i].Not())
 	self.model.AddBoolOr(vars)
 	
+def setTwinDetector(self,row1,col1,row2,col2):
+	"""A nonempty run starting at the adjacent second cell must sum to the first.
+
+	Use 1-based coordinates. For example, setTwinDetector(4,2,3,2) looks up
+	from R4C2 and allows the sum to stop at R3C2, R2C2 or R1C2.
+	"""
+	vStep = row2 - row1
+	hStep = col2 - col1
+	if not all(1 <= x <= self.boardWidth for x in (row1,col1,row2,col2)) or max(abs(vStep),abs(hStep)) != 1:
+		raise ValueError('A twin detector needs two adjacent cells on the board')
+
+	cells = []
+	while 1 <= row2 <= self.boardWidth and 1 <= col2 <= self.boardWidth:
+		cells.append((row2,col2))
+		row2 += vStep
+		col2 += hStep
+
+	target = self.cellValues[row1-1][col1-1]
+	self.setConditionalSumLine(cells,target,[['All']],[('SumReached',target)])
+
 def setNearestNeighbor(self,row1,col1,pointers):
 	row = row1 - 1
 	col = col1 - 1

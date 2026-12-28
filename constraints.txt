@@ -236,6 +236,7 @@ Sweepers
 Thermometers
 Top Heavy - see Global Orthogonal Conditions
 Triple Tabs
+Twin Detectors
 Unicorn Digits
 Uniparity/Equiparity Cages - see Parity Cages
 Unique Pairs Lines
@@ -2540,6 +2541,13 @@ setTripleTab(row,col,uldr,digits,cellCount): sets a triple tab clue, which is li
 	uldr: defines the direction the clue points from the base cell. Use class variables Up, Down, Left, Right
 	digits: a list of digits that must appear in the direction pointed by the tab
 	cellCount: the number of cells from the base cell in which the given digits must appear (Default: 3)
+
+Twin Detectors
+--------------
+setTwinDetector(row1,col1,row2,col2): the digit in the arrow cell equals the sum of one or more consecutive cells along the arrow, starting with its immediate neighbor.
+	row1,col1: the arrow cell (1-based)
+	row2,col2: the adjacent cell that sets the direction, including diagonals
+	Example: setTwinDetector(4,2,3,2) sums upwards from R3C2 and can stop at R3C2, R2C2 or R1C2.
 
 Unicorn Digits
 --------------

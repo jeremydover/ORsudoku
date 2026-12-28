@@ -1291,7 +1291,7 @@ def _terminateCellsOnLine(self,L,selectTerminator,OEI=[]):
 					c = self.model.NewBoolVar('switch')
 					self.model.Add(sum(self.cellValues[L[j][0]][L[j][1]] for j in range(i)) >= terminator[1]).OnlyEnforceIf([c,termBools[i].Not()] + OEI)
 					self.model.Add(sum(self.cellValues[L[j][0]][L[j][1]] for j in range(i+1)) < terminator[1]).OnlyEnforceIf([c.Not(),termBools[i].Not()] + OEI)
-					self.model.AddBoolAnd(c).OnlyEnforceIf(termBools[i] + OEI)
+					self.model.AddBoolAnd(c).OnlyEnforceIf([termBools[i]] + OEI)
 					self.model.AddBoolAnd(OEI).OnlyEnforceIf(c)
 			case 'DigitReached':
 				for i in range(len(L)):
@@ -1663,4 +1663,3 @@ def _partitionLine(self,L,criterion):
 		case 'Region':
 			runNumber = self._partitionRegion(L,[])
 	return runNumber
-				
